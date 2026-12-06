@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23a40744_230f9d13",
+        "filename": "harness/run-harness.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1040223
+      },
+      "writtenOn": "2026-12-06T17:22:39Z",
+      "side": 1,
+      "message": "Hela loggen läses in i minnet utan storleksgräns.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 23
+      },
+      "revId": "411861f0e7f261da44feba4431102e737f813a31",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
