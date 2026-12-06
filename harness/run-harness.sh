@@ -16,7 +16,10 @@ echo "log lines: $(wc -l < "$log" | tr -d ' ')"
 echo "== facts"
 REVIEW_HARNESS=1 "$here/facts.sh" "$log"
 
-for name in problem validator error; do
+for name in problem validator error context; do
   echo "== $name"
   "$here/agents/$name.sh" "$log"
 done
+
+echo "== report"
+"$here/report.sh" "$log"
