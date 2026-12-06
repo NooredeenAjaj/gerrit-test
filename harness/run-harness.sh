@@ -11,7 +11,7 @@ echo "log lines: $(printf '%s\n' "$content" | wc -l | tr -d ' ')"
 echo "== facts"
 REVIEW_HARNESS=1 "$here/facts.sh" "$log"
 
-for agent in $(find "$here/agents" -name '*.sh'); do
-  echo "== $(basename "$agent" .sh)"
-  "$agent" "$log"
+for name in problem validator error; do
+  echo "== $name"
+  "$here/agents/$name.sh" "$log"
 done
