@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Orchestrator: runs the facts step and then every agent on one agent log.
 set -euo pipefail
+export LC_ALL=C  # same sorting and messages on every machine
 
 here="$(cd "$(dirname "$0")" && pwd)"
 log="${1:?usage: run-harness.sh <agent-log>}"
@@ -16,7 +17,7 @@ echo "log lines: $(wc -l < "$log" | tr -d ' ')"
 echo "== facts"
 REVIEW_HARNESS=1 "$here/facts.sh" "$log"
 
-for agent in $(find "$here/agents" -name '*.sh'); do
-  echo "== $(basename "$agent" .sh)"
-  "$agent" "$log"
+for name in problem validator error; do
+  echo "== $name"
+  "$here/agents/$name.sh" "$log"
 done
