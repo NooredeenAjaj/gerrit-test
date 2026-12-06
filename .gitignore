@@ -1,0 +1,5 @@
+# Local development and research artifacts
+.venv/
+notes/
+research/
+*.local.md
