@@ -1,0 +1,10 @@
+TOOL read src/parser.c
+TOOL grep "parse_header" src/
+TOOL git show HEAD:src/parser.h
+TOOL read src/parser.h
+CHANGED src/parser.c
+CHANGED src/parser.h
+TOOL git diff HEAD~1
+ERROR timeout while reading src/huge_table.c
+FINDING src/parser.c:42 possible buffer overflow in parse_header
+FINDING src/parser.h missing include guard
